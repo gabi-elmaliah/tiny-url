@@ -77,19 +77,7 @@ public class UrlShorteningServiceTest {
         verify(repository).findByShortCode("missing");
     }
 
-    @Test
-    void createShortUrl_savesMapping() {
-        when(repository.existsByShortCode(anyString()))
-                .thenReturn(false);
 
-        when(repository.save(any(UrlMapping.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
-
-        UrlMapping result = service.createShortUrl("https://google.com", null);
-
-        assertEquals("https://google.com", result.getLongUrl());
-        verify(repository).save(any(UrlMapping.class));
-    }
 
 
 

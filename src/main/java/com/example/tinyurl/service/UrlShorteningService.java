@@ -49,8 +49,11 @@ public class UrlShorteningService {
     @Transactional
     public UrlMapping getByShortCode(String shortCode) {
 
+
         String cachedLongUrl = redisTemplate.opsForValue().get(shortCode);
+
         if (cachedLongUrl != null) {
+
 
             return UrlMapping.builder()
                     .shortCode(shortCode)
@@ -76,12 +79,15 @@ public class UrlShorteningService {
 
     private void cacheShortCode(UrlMapping mapping) {
 
+
         String shortCode = mapping.getShortCode();
         String longUrl = mapping.getLongUrl();
         LocalDateTime expiresAt = mapping.getExpiresAt();
+        System.out.println("Caching shortCode=" + shortCode);
 
 
         if (expiresAt == null) {
+
             redisTemplate.opsForValue().set(shortCode, longUrl);
             return;
         }
